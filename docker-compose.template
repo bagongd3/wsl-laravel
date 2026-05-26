@@ -1,0 +1,21 @@
+services:
+  # 1. PHP Service (Laravel Core)
+  lara_app:
+    image: bitnami/laravel:${LARAVEL_VERSION}-php-${PHP_VERSION}
+    container_name: ${APP_NAME}_backend
+    restart: always
+    volumes:
+      - .:/app
+    networks:
+      - database_network
+    # Jika user memilih Nginx/Apache murni, kita overide port internalnya jika diperlukan
+
+  # 2. Web Server Conditional Service
+  ${WEB_SERVER_SERVICE}
+
+  # 3. Database Conditional Service
+  ${DB_SERVICE}
+
+networks:
+  database_network:
+    external: true
