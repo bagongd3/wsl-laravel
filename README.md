@@ -56,7 +56,7 @@ docker network create database_network
 Masuk ke direktori proyek Anda di WSL (misal `~/projects/`), lalu clone repo ini:
 
 ```bash
-git clone <url-repo-anda> wsl-laravel
+git clone https://github.com/bagongd3/wsl-laravel.git
 cd wsl-laravel
 
 ```
